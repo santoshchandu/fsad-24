@@ -4,19 +4,19 @@ import { useApp } from '../context/AppContext';
 import './Layout.css';
 
 const NAV_USER = [
-  { path: '/dashboard', icon: '⊞', label: 'Dashboard' },
-  { path: '/careers', icon: '🧭', label: 'Explore Careers' },
-  { path: '/counselors', icon: '🎓', label: 'Counselors' },
-  { path: '/resources', icon: '📚', label: 'Resources' },
-  { path: '/profile', icon: '👤', label: 'My Profile' },
+  { path: '/dashboard', icon: '', label: 'Dashboard' },
+  { path: '/careers', icon: '', label: 'Explore Careers' },
+  { path: '/counselors', icon: '', label: 'Counselors' },
+  { path: '/resources', icon: '', label: 'Resources' },
+  { path: '/profile', icon: '', label: 'My Profile' },
 ];
 
 const NAV_ADMIN = [
-  { path: '/admin', icon: '⊞', label: 'Overview' },
-  { path: '/careers', icon: '🧭', label: 'Career Paths' },
-  { path: '/counselors', icon: '🎓', label: 'Counselors' },
-  { path: '/resources', icon: '📚', label: 'Resources' },
-  { path: '/profile', icon: '⚙️', label: 'Settings' },
+  { path: '/admin', icon: '', label: 'Overview' },
+  { path: '/careers', icon: '', label: 'Career Paths' },
+  { path: '/counselors', icon: '', label: 'Counselors' },
+  { path: '/resources', icon: '', label: 'Resources' },
+  { path: '/profile', icon: '', label: 'Settings' },
 ];
 
 export default function Layout({ children }) {
@@ -42,7 +42,7 @@ export default function Layout({ children }) {
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-logo">
-          <div className="logo-mark">⬡</div>
+          <div className="logo-mark"></div>
           <div>
             <div className="logo-text">PathWise</div>
             <div className="logo-sub">{currentRole === 'admin' ? 'Admin Console' : 'Career Platform'}</div>
@@ -73,7 +73,7 @@ export default function Layout({ children }) {
               <div className="user-role">{currentRole === 'admin' ? 'Administrator' : 'Student'}</div>
             </div>
           </div>
-          <button className="logout-btn" onClick={handleLogout} title="Logout">⟵</button>
+          <button className="logout-btn" onClick={handleLogout} title="Logout"></button>
         </div>
       </aside>
 
@@ -81,14 +81,14 @@ export default function Layout({ children }) {
       <div className="main-wrapper">
         {/* Top bar */}
         <header className="topbar">
-          <button className="menu-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>☰</button>
+          <button className="menu-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}></button>
           <div className="topbar-title">
             {navItems.find(n => n.path === location.pathname)?.label || 'PathWise'}
           </div>
           <div className="topbar-actions">
             <div className="notif-wrapper">
               <button className="icon-btn" onClick={() => setShowNotifs(!showNotifs)}>
-                🔔
+                
                 {unreadCount > 0 && <span className="notif-badge">{unreadCount}</span>}
               </button>
               {showNotifs && (

@@ -59,7 +59,7 @@ export default function LoginPage() {
         {/* Left panel */}
         <div className="login-left animate-fade-in">
           <div className="brand">
-            <div className="brand-logo">⬡</div>
+            <div className="brand-logo"></div>
             <div className="brand-name">PathWise</div>
           </div>
           <div className="login-headline">
@@ -68,10 +68,10 @@ export default function LoginPage() {
           </div>
           <div className="login-features">
             {[
-              { icon: '🧭', text: '500+ Career Pathways' },
-              { icon: '🎓', text: 'Expert Counselors' },
+              { icon: '', text: '500+ Career Pathways' },
+              { icon: '', text: 'Expert Counselors' },
               { icon: '📈', text: 'Skills Assessment' },
-              { icon: '📚', text: 'Learning Resources' },
+              { icon: '', text: 'Learning Resources' },
             ].map((f, i) => (
               <div key={i} className="feature-chip" style={{ animationDelay: `${i * 0.1}s` }}>
                 <span>{f.icon}</span> {f.text}
@@ -112,13 +112,13 @@ export default function LoginPage() {
                   className={`demo-btn ${selectedDemo === 'user' ? 'active' : ''}`}
                   onClick={() => handleDemoLogin('user')}
                 >
-                  <span>🎓</span> Student
+                  <span></span> Student
                 </button>
                 <button
                   className={`demo-btn admin ${selectedDemo === 'admin' ? 'active' : ''}`}
                   onClick={() => handleDemoLogin('admin')}
                 >
-                  <span>⚙️</span> Admin
+                  <span></span> Admin
                 </button>
               </div>
             </div>

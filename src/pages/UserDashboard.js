@@ -25,21 +25,21 @@ export default function UserDashboard() {
           <p>You have {savedCareers.length} saved career paths and {bookedSessions.length} upcoming sessions.</p>
           <div className="hero-ctas">
             <button className="btn btn-primary" onClick={() => navigate('/careers')}>
-              🧭 Explore Careers
+               Explore Careers
             </button>
             <button className="btn btn-secondary" onClick={() => navigate('/counselors')}>
-              🎓 Book a Session
+               Book a Session
             </button>
           </div>
         </div>
         <div className="hero-visual">
           <div className="career-orbit">
-            {['💻', '🏥', '⚖️', '🎨', '📊', '💰'].map((icon, i) => (
+            {['', '', '', '', '', ''].map((icon, i) => (
               <div key={i} className="orbit-icon" style={{ '--i': i }}>
                 <div className="orbit-inner">{icon}</div>
               </div>
             ))}
-            <div className="orbit-center">🌟</div>
+            <div className="orbit-center"></div>
           </div>
         </div>
       </div>
@@ -47,10 +47,10 @@ export default function UserDashboard() {
       {/* Quick stats */}
       <div className="grid-4 quick-stats">
         {[
-          { label: 'Careers Saved', value: savedCareers.length, icon: '❤️', color: 'var(--accent-pink)' },
-          { label: 'Sessions Booked', value: bookedSessions.length, icon: '📅', color: 'var(--accent-cyan)' },
-          { label: 'Resources Accessed', value: 12, icon: '📚', color: 'var(--accent-yellow)' },
-          { label: 'Profile Complete', value: '75%', icon: '✅', color: 'var(--accent-green)' },
+          { label: 'Careers Saved', value: savedCareers.length, icon: '', color: 'var(--accent-pink)' },
+          { label: 'Sessions Booked', value: bookedSessions.length, icon: '', color: 'var(--accent-cyan)' },
+          { label: 'Resources Accessed', value: 12, icon: '', color: 'var(--accent-yellow)' },
+          { label: 'Profile Complete', value: '75%', icon: '', color: 'var(--accent-green)' },
         ].map((stat, i) => (
           <div key={i} className={`stat-card animate-fade-in stagger-${i + 1}`}>
             <div className="stat-icon" style={{ color: stat.color }}>{stat.icon}</div>
@@ -65,7 +65,7 @@ export default function UserDashboard() {
         <div className="card">
           <div className="section-header">
             <div className="section-title">Recommended for You</div>
-            <button className="btn btn-ghost btn-sm" onClick={() => navigate('/careers')}>View all →</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => navigate('/careers')}>View all </button>
           </div>
           <div className="career-list">
             {recommendedCareers.map(career => (
@@ -131,7 +131,7 @@ export default function UserDashboard() {
             <div>
               <div className="counselor-name">{topCounselor.name}</div>
               <div className="counselor-spec">{topCounselor.specialty}</div>
-              <div className="stars">{'★'.repeat(5)}</div>
+              <div className="stars">{''.repeat(5)}</div>
               <div className="text-sm text-muted">{topCounselor.rating} · {topCounselor.reviews} reviews</div>
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function UserDashboard() {
             </div>
           ) : (
             <div className="empty-state" style={{ padding: '30px 0' }}>
-              <div className="empty-icon">📅</div>
+              <div className="empty-icon"></div>
               <p>Book a session with a career counselor to get personalized guidance</p>
               <button className="btn btn-primary btn-sm" style={{ marginTop: 16 }} onClick={() => navigate('/counselors')}>
                 Browse Counselors
@@ -185,7 +185,7 @@ export default function UserDashboard() {
       <div className="card" style={{ marginTop: 24 }}>
         <div className="section-header">
           <div className="section-title">Continue Learning</div>
-          <button className="btn btn-ghost btn-sm" onClick={() => navigate('/resources')}>All resources →</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => navigate('/resources')}>All resources </button>
         </div>
         <div className="grid-3">
           {RESOURCES.slice(0, 3).map(r => (
@@ -193,7 +193,7 @@ export default function UserDashboard() {
               <div style={{ fontSize: 28, marginBottom: 10 }}>{r.icon}</div>
               <div style={{ fontWeight: 600, marginBottom: 4, fontSize: 14 }}>{r.title}</div>
               <div className="text-sm text-muted">{r.type} · {r.duration}</div>
-              <div className="stars" style={{ marginTop: 8, fontSize: 12 }}>{'★'.repeat(Math.floor(r.rating))} <span className="text-muted text-xs">{r.rating}</span></div>
+              <div className="stars" style={{ marginTop: 8, fontSize: 12 }}>{''.repeat(Math.floor(r.rating))} <span className="text-muted text-xs">{r.rating}</span></div>
             </div>
           ))}
         </div>

@@ -25,7 +25,7 @@ export default function CareerExplorer() {
           <p>Discover {CAREER_PATHS.length}+ career pathways with detailed insights</p>
         </div>
         <div className="search-bar" style={{ maxWidth: 300 }}>
-          <span className="search-icon">🔍</span>
+          <span className="search-icon"></span>
           <input
             placeholder="Search careers..."
             value={search}
@@ -65,7 +65,7 @@ export default function CareerExplorer() {
                 className={`save-btn ${savedCareers.includes(career.id) ? 'saved' : ''}`}
                 onClick={e => { e.stopPropagation(); toggleSaveCareer(career.id); }}
               >
-                {savedCareers.includes(career.id) ? '❤️' : '🤍'}
+                {savedCareers.includes(career.id) ? '' : ''}
               </button>
             </div>
 
@@ -103,7 +103,7 @@ export default function CareerExplorer() {
 
       {filtered.length === 0 && (
         <div className="empty-state">
-          <div className="empty-icon">🔍</div>
+          <div className="empty-icon"></div>
           <h3>No careers found</h3>
           <p>Try adjusting your search or filters</p>
         </div>
@@ -123,7 +123,7 @@ export default function CareerExplorer() {
                   <span style={{ color: selectedCareer.color, fontSize: 13 }}>{selectedCareer.category}</span>
                 </div>
               </div>
-              <button className="modal-close" onClick={() => setSelectedCareer(null)}>✕</button>
+              <button className="modal-close" onClick={() => setSelectedCareer(null)}></button>
             </div>
 
             <p style={{ margin: '16px 0' }}>{selectedCareer.description}</p>
@@ -150,7 +150,7 @@ export default function CareerExplorer() {
                   <div key={i} className="roadmap-step">
                     <div className="roadmap-num" style={{ background: selectedCareer.color + '20', color: selectedCareer.color }}>{i + 1}</div>
                     <div className="roadmap-text">{step}</div>
-                    {i < selectedCareer.roadmap.length - 1 && <div className="roadmap-arrow">→</div>}
+                    {i < selectedCareer.roadmap.length - 1 && <div className="roadmap-arrow"></div>}
                   </div>
                 ))}
               </div>
@@ -159,7 +159,7 @@ export default function CareerExplorer() {
             <div className="modal-section">
               <div className="modal-section-title">Top Companies</div>
               <div className="skills-tags">
-                {selectedCareer.topCompanies.map((c, i) => <span key={i} className="tag">🏢 {c}</span>)}
+                {selectedCareer.topCompanies.map((c, i) => <span key={i} className="tag"> {c}</span>)}
               </div>
             </div>
 
@@ -171,7 +171,7 @@ export default function CareerExplorer() {
                 className={`btn ${savedCareers.includes(selectedCareer.id) ? 'btn-secondary' : 'btn-ghost'}`}
                 onClick={() => toggleSaveCareer(selectedCareer.id)}
               >
-                {savedCareers.includes(selectedCareer.id) ? '❤️ Saved' : '🤍 Save'}
+                {savedCareers.includes(selectedCareer.id) ? ' Saved' : ' Save'}
               </button>
             </div>
           </div>

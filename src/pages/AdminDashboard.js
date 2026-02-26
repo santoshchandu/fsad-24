@@ -7,9 +7,9 @@ export default function AdminDashboard() {
   const [sessions, setSessions] = useState(SESSIONS);
 
   const stats = [
-    { label: 'Total Users', value: ADMIN_STATS.totalUsers.toLocaleString(), change: '+12%', icon: '👥', color: 'var(--accent-cyan)' },
-    { label: 'Active Sessions', value: ADMIN_STATS.activeSessions, change: '+8%', icon: '🎓', color: 'var(--accent-purple)' },
-    { label: 'Resources Used', value: ADMIN_STATS.resourcesAccessed.toLocaleString(), change: '+24%', icon: '📚', color: 'var(--accent-yellow)' },
+    { label: 'Total Users', value: ADMIN_STATS.totalUsers.toLocaleString(), change: '+12%', icon: '', color: 'var(--accent-cyan)' },
+    { label: 'Active Sessions', value: ADMIN_STATS.activeSessions, change: '+8%', icon: '', color: 'var(--accent-purple)' },
+    { label: 'Resources Used', value: ADMIN_STATS.resourcesAccessed.toLocaleString(), change: '+24%', icon: '', color: 'var(--accent-yellow)' },
     { label: 'Satisfaction', value: `${ADMIN_STATS.satisfactionRate}%`, change: '+2%', icon: '⭐', color: 'var(--accent-green)' },
   ];
 
@@ -212,7 +212,7 @@ export default function AdminDashboard() {
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                   <span className="text-sm text-muted">{c.reviews} reviews</span>
-                  <span className="stars" style={{ fontSize: 12 }}>★ {c.rating}</span>
+                  <span className="stars" style={{ fontSize: 12 }}> {c.rating}</span>
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }}>Edit</button>
@@ -242,7 +242,7 @@ export default function AdminDashboard() {
                   <div className="text-sm text-muted">{r.type} · {r.duration} · {r.enrolled.toLocaleString()} enrolled</div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span className="stars" style={{ fontSize: 12 }}>★ {r.rating}</span>
+                  <span className="stars" style={{ fontSize: 12 }}> {r.rating}</span>
                   <button className="btn btn-ghost btn-sm">Edit</button>
                   <button className="btn btn-ghost btn-sm" style={{ color: 'var(--accent-pink)' }}>Delete</button>
                 </div>

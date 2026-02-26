@@ -31,14 +31,14 @@ export default function ProfilePage() {
           <div className="profile-avatar" style={{ background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-purple))' }}>
             {profile.name.charAt(0)}
           </div>
-          <div className="profile-badge">{currentRole === 'admin' ? '⚙️ Admin' : '🎓 Student'}</div>
+          <div className="profile-badge">{currentRole === 'admin' ? ' Admin' : ' Student'}</div>
         </div>
         <div className="profile-header-info">
           <h2>{profile.name}</h2>
           <div className="text-muted">{profile.email}</div>
           <div className="profile-chips">
             <span className="tag">📍 {profile.location}</span>
-            <span className="tag">🎓 {profile.education}</span>
+            <span className="tag"> {profile.education}</span>
             <span className="tag">🗓 Joined Feb 2024</span>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function ProfilePage() {
             { label: 'Assessment', done: false },
           ].map((item, i) => (
             <span key={i} className={`completion-check ${item.done ? 'done' : ''}`}>
-              {item.done ? '✓' : '○'} {item.label}
+              {item.done ? '' : '○'} {item.label}
             </span>
           ))}
         </div>
@@ -120,7 +120,7 @@ export default function ProfilePage() {
                 </div>
               </div>
               <button className="btn btn-primary" onClick={handleSave} style={{ marginTop: 8 }}>
-                {saved ? '✓ Saved!' : 'Save Changes'}
+                {saved ? ' Saved!' : 'Save Changes'}
               </button>
             </div>
           </div>
@@ -181,7 +181,7 @@ export default function ProfilePage() {
                     <button
                       className="save-btn saved"
                       onClick={() => toggleSaveCareer(career.id)}
-                    >❤️</button>
+                    ></button>
                   </div>
                   <div style={{ color: career.color, fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4 }}>{career.category}</div>
                   <h3 style={{ marginBottom: 8, fontSize: '1rem' }}>{career.title}</h3>
@@ -194,7 +194,7 @@ export default function ProfilePage() {
             </div>
           ) : (
             <div className="empty-state card">
-              <div className="empty-icon">❤️</div>
+              <div className="empty-icon"></div>
               <h3>No saved careers yet</h3>
               <p>Explore career paths and save the ones that interest you</p>
             </div>
@@ -209,7 +209,7 @@ export default function ProfilePage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {bookedSessions.map((s, i) => (
                 <div key={i} className="session-item">
-                  <div className="session-item-icon">📅</div>
+                  <div className="session-item-icon"></div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 600 }}>with {s.counselorName}</div>
                     <div className="text-sm text-muted">{s.date} · {s.time}</div>
@@ -224,7 +224,7 @@ export default function ProfilePage() {
             </div>
           ) : (
             <div className="empty-state">
-              <div className="empty-icon">📅</div>
+              <div className="empty-icon"></div>
               <h3>No sessions yet</h3>
               <p>Book a session with a career counselor to get personalized guidance</p>
             </div>

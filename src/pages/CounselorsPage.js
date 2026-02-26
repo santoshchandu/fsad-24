@@ -49,7 +49,7 @@ export default function CounselorsPage() {
           <p>Connect with expert career counselors for personalized guidance</p>
         </div>
         <div className="search-bar" style={{ maxWidth: 280 }}>
-          <span className="search-icon">🔍</span>
+          <span className="search-icon"></span>
           <input placeholder="Search counselors..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function CounselorsPage() {
               <h3>{counselor.name}</h3>
               <div className="counselor-spec-label">{counselor.specialty}</div>
               <div className="counselor-meta">
-                <span className="stars" style={{ fontSize: '13px' }}>{'★'.repeat(Math.floor(counselor.rating))}</span>
+                <span className="stars" style={{ fontSize: '13px' }}>{''.repeat(Math.floor(counselor.rating))}</span>
                 <span className="text-sm" style={{ color: 'var(--accent-yellow)' }}>{counselor.rating}</span>
                 <span className="text-sm text-muted">({counselor.reviews} reviews)</span>
               </div>
@@ -117,7 +117,7 @@ export default function CounselorsPage() {
           <div className="modal booking-modal" onClick={e => e.stopPropagation()}>
             {bookingDone ? (
               <div className="booking-success">
-                <div className="success-icon">🎉</div>
+                <div className="success-icon"></div>
                 <h3>Session Booked!</h3>
                 <p>Your session with <strong>{selectedCounselor.name}</strong> on <strong>{bookingData.date}</strong> at <strong>{bookingData.time}</strong> is confirmed.</p>
                 <div className="booking-confirm-card">
@@ -141,7 +141,7 @@ export default function CounselorsPage() {
                     <h3>Book a Session</h3>
                     <div className="text-sm text-muted">with {selectedCounselor.name}</div>
                   </div>
-                  <button className="modal-close" onClick={resetBooking}>✕</button>
+                  <button className="modal-close" onClick={resetBooking}></button>
                 </div>
 
                 <div className="booking-steps">
@@ -173,7 +173,7 @@ export default function CounselorsPage() {
                       onClick={() => setBookingStep(2)}
                       style={{ width: '100%', justifyContent: 'center', marginTop: 20 }}
                     >
-                      Next →
+                      Next 
                     </button>
                   </div>
                 )}
@@ -193,8 +193,8 @@ export default function CounselorsPage() {
                       ))}
                     </div>
                     <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-                      <button className="btn btn-ghost" style={{ flex: 1, justifyContent: 'center' }} onClick={() => setBookingStep(1)}>← Back</button>
-                      <button className="btn btn-primary" disabled={!bookingData.time} onClick={() => setBookingStep(3)} style={{ flex: 1, justifyContent: 'center' }}>Next →</button>
+                      <button className="btn btn-ghost" style={{ flex: 1, justifyContent: 'center' }} onClick={() => setBookingStep(1)}> Back</button>
+                      <button className="btn btn-primary" disabled={!bookingData.time} onClick={() => setBookingStep(3)} style={{ flex: 1, justifyContent: 'center' }}>Next </button>
                     </div>
                   </div>
                 )}
@@ -220,7 +220,7 @@ export default function CounselorsPage() {
                       style={{ marginTop: 12, height: 80, resize: 'none' }}
                     />
                     <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-                      <button className="btn btn-ghost" style={{ flex: 1, justifyContent: 'center' }} onClick={() => setBookingStep(2)}>← Back</button>
+                      <button className="btn btn-ghost" style={{ flex: 1, justifyContent: 'center' }} onClick={() => setBookingStep(2)}> Back</button>
                       <button className="btn btn-primary" disabled={!bookingData.topic} onClick={handleBook} style={{ flex: 1, justifyContent: 'center' }}>
                         Confirm Booking
                       </button>

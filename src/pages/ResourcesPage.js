@@ -30,7 +30,7 @@ export default function ResourcesPage() {
           <p>Curated content to boost your career readiness</p>
         </div>
         <div className="search-bar" style={{ maxWidth: 280 }}>
-          <span className="search-icon">🔍</span>
+          <span className="search-icon"></span>
           <input placeholder="Search resources..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
       </div>
@@ -40,7 +40,7 @@ export default function ResourcesPage() {
         {[
           { value: '50+', label: 'Resources' },
           { value: '45K+', label: 'Learners' },
-          { value: '4.8★', label: 'Avg Rating' },
+          { value: '4.8', label: 'Avg Rating' },
           { value: 'Free', label: 'Access' },
         ].map((s, i) => (
           <div key={i} className="banner-stat">
@@ -80,21 +80,21 @@ export default function ResourcesPage() {
             </div>
 
             <div className="resource-meta">
-              <span className="meta-item">⏱ {resource.duration}</span>
-              <span className="meta-item">📊 {resource.level}</span>
-              <span className="meta-item">👥 {resource.enrolled.toLocaleString()}</span>
+              <span className="meta-item"> {resource.duration}</span>
+              <span className="meta-item"> {resource.level}</span>
+              <span className="meta-item"> {resource.enrolled.toLocaleString()}</span>
             </div>
 
             <div className="resource-footer">
               <div className="resource-rating">
-                <span className="stars">{'★'.repeat(Math.floor(resource.rating))}</span>
+                <span className="stars">{''.repeat(Math.floor(resource.rating))}</span>
                 <span className="rating-val">{resource.rating}</span>
               </div>
               <button
                 className={`btn btn-sm ${accessed.includes(resource.id) ? 'btn-secondary' : 'btn-primary'}`}
                 onClick={() => setAccessed(p => p.includes(resource.id) ? p : [...p, resource.id])}
               >
-                {accessed.includes(resource.id) ? '✓ Accessed' : 'Access Now'}
+                {accessed.includes(resource.id) ? ' Accessed' : 'Access Now'}
               </button>
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function ResourcesPage() {
 
       {filtered.length === 0 && (
         <div className="empty-state">
-          <div className="empty-icon">📚</div>
+          <div className="empty-icon"></div>
           <h3>No resources found</h3>
           <p>Try changing your filters</p>
         </div>
